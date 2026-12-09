@@ -1,0 +1,10 @@
+{
+  // Cloudflare Worker ayarı (sadece statik dosyalar, sunucu kodu yok).
+  // "name" Cloudflare'deki proje adıyla aynı olmalı.
+  "name": "tbalci-store",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page"
+  }
+}

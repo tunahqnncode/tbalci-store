@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FiveM scripts, tbalci.dev store</title>
+<meta name="claude:search" content="FiveM script store of tbalci.dev, styled like a developer registry. Search and filter roleplay scripts for QBCore servers by category and price, with ox_lib, ox_target and ox_inventory requirement chips, versions and prices. Dark theme with electric blue accents. English and Turkish.">
+<meta name="description" content="FiveM scripts for QBCore servers with compatibility info, install guides and changelogs.">
+<meta name="theme-color" content="#0A0B0D">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/store.css">
+<script src="js/i18n.js"></script>
+</head>
+<body data-page="catalog" data-title="titleCatalog">
+<a class="skip" href="#main"><span data-lang="en">Skip to content</span><span data-lang="tr">İçeriğe geç</span></a>
+<header data-header></header>
+<main id="main">
+
+  <div class="wrap">
+    <header class="store-head">
+      <h1 class="h1"><span data-lang="en">FiveM scripts</span><span data-lang="tr">FiveM scriptleri</span></h1>
+      <p class="lead"><span data-lang="en">Scripts for QBCore servers, compatible with ox_lib, ox_target and ox_inventory. Each script lists its requirements, install steps and changelog.</span><span data-lang="tr">QBCore sunucuları için ox_lib, ox_target ve ox_inventory ile uyumlu scriptler. Her scriptin gereksinimleri, kurulum adımları ve sürüm notları sayfasında.</span></p>
+      <div class="notice" id="sample-note" hidden><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span><span data-lang="en">You're seeing sample scripts. Real scripts will appear here once the Tebex store is connected.</span><span data-lang="tr">Şu an örnek scriptler gösteriliyor. Tebex mağazası bağlandığında gerçek scriptler burada listelenecek.</span></span></div>
+      <div class="notice notice--error" id="load-error" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span><span data-lang="en">Couldn't load the scripts. Refresh the page, and if it keeps happening let us know on Discord.</span><span data-lang="tr">Scriptler yüklenemedi. Sayfayı yenilemeyi dene, sorun sürerse Discord'dan haber ver.</span></span></div>
+    </header>
+    <div class="catalog">
+      <aside class="side">
+        <label class="search"><span class="sr-only"><span data-lang="en">Search scripts</span><span data-lang="tr">Script ara</span></span><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off" placeholder="Name or dependency" data-ph-en="Name or dependency" data-ph-tr="Ad ya da bağımlılık ara"></label>
+        <div><h2 class="side__h"><span data-lang="en">Category</span><span data-lang="tr">Kategori</span></h2><ul class="filters" id="cats"></ul></div>
+        <div><h2 class="side__h"><span data-lang="en">Price</span><span data-lang="tr">Fiyat</span></h2><ul class="filters" id="lics"></ul></div>
+        <p class="side__note"><span data-lang="en">Requirement tags: filled means required, outlined means supported, dashed means optional.</span><span data-lang="tr">Gereksinim etiketleri: dolu olan gerekli, çerçeveli olan destekleniyor, kesikli olan isteğe bağlı.</span></p>
+      </aside>
+      <section aria-labelledby="count">
+        <div class="toolbar"><p class="count" id="count" aria-live="polite"></p></div>
+        <ul class="list" id="list"></ul>
+        <div class="empty" id="empty" hidden>
+          <h2 class="h3"><span data-lang="en">No scripts match these filters.</span><span data-lang="tr">Bu filtrelere uyan script yok.</span></h2>
+          <p class="text"><span data-lang="en">Try another category or price, or clear the search.</span><span data-lang="tr">Başka bir kategori ya da fiyat dene veya aramayı temizle.</span></p>
+          <button type="button" class="btn btn--line btn--sm" id="clear"><span data-lang="en">Clear filters</span><span data-lang="tr">Filtreleri temizle</span></button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer data-footer></footer>
+<script src="js/config.js"></script>
+<script src="js/scripts.js"></script>
+<script src="js/data.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/tebex.js"></script>
+<script src="js/catalog.js"></script>
+</body>
+</html>

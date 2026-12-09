@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs, tbalci.dev store</title>
+<meta name="claude:search" content="Documentation page of tbalci.dev store: step-by-step FiveM script installation with server.cfg ensure order, how Tebex purchases and Cfx.re Asset Escrow licenses work, common dependencies like qb-core and ox_lib with GitHub links, and how to get support. English and Turkish.">
+<meta name="description" content="Installing FiveM scripts, purchases and licenses, dependencies and getting help.">
+<meta name="theme-color" content="#0A0B0D">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/store.css">
+<script src="js/i18n.js"></script>
+</head>
+<body data-page="docs" data-title="titleDocs">
+<a class="skip" href="#main"><span data-lang="en">Skip to content</span><span data-lang="tr">İçeriğe geç</span></a>
+<header data-header></header>
+<main id="main">
+
+  <div class="wrap">
+    <header class="store-head">
+      <h1 class="h1"><span data-lang="en">Docs</span><span data-lang="tr">Dokümantasyon</span></h1>
+      <p class="lead"><span data-lang="en">Installing scripts, how purchases and licenses work, dependencies and getting help.</span><span data-lang="tr">Script kurulumu, satın alma ve lisansların nasıl çalıştığı, bağımlılıklar ve yardım alma.</span></p>
+    </header>
+    <div class="doc doc--docs">
+      <nav class="toc" aria-label="On this page"><p class="toc__h"><span data-lang="en">On this page</span><span data-lang="tr">Bu sayfada</span></p><ul>
+        <li><a href="#kurulum"><span data-lang="en">Installing a script</span><span data-lang="tr">Script kurulumu</span></a></li>
+        <li><a href="#lisans"><span data-lang="en">Purchases and licenses</span><span data-lang="tr">Satın alma ve lisans</span></a></li>
+        <li><a href="#bagimliliklar"><span data-lang="en">Dependencies</span><span data-lang="tr">Bağımlılıklar</span></a></li>
+        <li><a href="#yardim"><span data-lang="en">Getting help</span><span data-lang="tr">Yardım alma</span></a></li>
+      </ul></nav>
+      <div class="doc__body">
+        <section class="dsec" id="kurulum"><h2 class="h3"><span data-lang="en">Installing a script</span><span data-lang="tr">Script kurulumu</span></h2>
+          <ol class="steps-list">
+            <li><h3><span data-lang="en">Check the requirements</span><span data-lang="tr">Gereksinimleri kontrol et</span></h3><p class="text"><span data-lang="en">Each script page has a Compatibility table listing what it needs. Install and start everything marked Required first.</span><span data-lang="tr">Her script sayfasındaki Uyumluluk tablosunda neye ihtiyaç duyduğu yazar. Gerekli olanları önce kurup başlat.</span></p></li>
+            <li><h3><span data-lang="en">Download the files</span><span data-lang="tr">Dosyaları indir</span></h3><p class="text"><span data-lang="en">Paid or free, every script is downloaded from Cfx.re Keymaster. Sign in to Keymaster with the Cfx.re account your server license key belongs to and download the script from Granted Assets.</span><span data-lang="tr">Ücretli ya da ücretsiz, tüm scriptler Cfx.re Keymaster'dan indirilir. Sunucu lisans anahtarının ait olduğu Cfx.re hesabıyla Keymaster'a gir, Granted Assets bölümünden scripti indir.</span></p></li>
+            <li><h3><span data-lang="en">Add the folder to your server</span><span data-lang="tr">Klasörü sunucuya ekle</span></h3><p class="text"><span data-lang="en">Put the folder in your resources directory, for example in a subfolder called [tbalci]. Don't rename the folder.</span><span data-lang="tr">Klasörü resources dizinine koy, örneğin [tbalci] adında bir alt klasöre. Klasör adını değiştirme.</span></p></li>
+            <li><h3><span data-lang="en">Start it in server.cfg</span><span data-lang="tr">server.cfg'de başlat</span></h3><p class="text"><span data-lang="en">Add an ensure line after the script's dependencies:</span><span data-lang="tr">Scriptin bağımlılıklarından sonra bir ensure satırı ekle:</span></p>
+              <div class="code"><pre><code id="docs-ensure">ensure ox_lib
+ensure qb-core
+ensure tb_mechanic</code></pre><button type="button" class="code__copy" data-copy="docs-ensure"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div></li>
+            <li><h3><span data-lang="en">Configure and restart</span><span data-lang="tr">Ayarla ve yeniden başlat</span></h3><p class="text"><span data-lang="en">Edit config.lua for your server and restart it. On first start, check the server console for errors.</span><span data-lang="tr">config.lua dosyasını sunucuna göre düzenle ve sunucuyu yeniden başlat. İlk açılışta sunucu konsolunda hata olup olmadığına bak.</span></p></li>
+          </ol>
+        </section>
+        <section class="dsec" id="lisans"><h2 class="h3"><span data-lang="en">Purchases and licenses</span><span data-lang="tr">Satın alma ve lisans</span></h2>
+          <p class="text"><span data-lang="en">All scripts are sold through Tebex, FiveM's official payment partner. You sign in with your Cfx.re account and the script is granted to that account. Free scripts go through the same steps, just without payment. Files are downloaded from Cfx.re Keymaster, not from this site.</span><span data-lang="tr">Tüm scriptler, FiveM'in resmi ödeme ortağı Tebex üzerinden alınır. Alırken Cfx.re hesabınla giriş yaparsın ve script bu hesaba tanımlanır. Ücretsiz scriptlerde de aynı adımlar var, sadece ödeme yok. Dosyalar bu siteden değil, Cfx.re Keymaster'dan indirilir.</span></p>
+          <p class="text"><span data-lang="en">Scripts are protected by Cfx.re Asset Escrow: the main code is encrypted and only runs on servers whose license key belongs to the account that got the script. Config files stay open so you can edit them freely.</span><span data-lang="tr">Scriptler Cfx.re Asset Escrow ile korunur: ana kod şifrelidir ve sadece lisans anahtarı scripti alan hesaba ait olan sunucularda çalışır. Ayar dosyaları açık kalır, istediğin gibi düzenleyebilirsin.</span></p>
+          <div class="notice"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span><span data-lang="en">If your server says “You lack the required entitlement”, its license key belongs to a different account than the one that got the script. Use that account's key, or transfer the script in Keymaster.</span><span data-lang="tr">Sunucu “You lack the required entitlement” hatası veriyorsa, sunucunun lisans anahtarı scripti alan hesaptan farklı bir hesaba aittir. Scripti alan hesabın anahtarını kullan ya da scripti Keymaster'dan aktar.</span></span></div>
+          <p class="text"><span data-lang="en">Scripts with open source code also link to their GitHub repository.</span><span data-lang="tr">Kaynak kodu açık olan scriptlerin sayfasında ayrıca GitHub bağlantısı bulunur.</span></p>
+          <p class="text"><a class="link" href="https://keymaster.fivem.net/asset-grants" target="_blank" rel="noopener"><span data-lang="en">Open Keymaster</span><span data-lang="tr">Keymaster'ı aç</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg></a></p>
+        </section>
+        <section class="dsec" id="bagimliliklar"><h2 class="h3"><span data-lang="en">Dependencies</span><span data-lang="tr">Bağımlılıklar</span></h2>
+          <p class="text"><span data-lang="en">Most scripts build on these resources. Always use their latest versions.</span><span data-lang="tr">Scriptlerin çoğu bu kaynaklar üzerine kuruludur. Her zaman güncel sürümlerini kullan.</span></p>
+          <div class="table"><table><thead><tr><th scope="col"><span data-lang="en">Resource</span><span data-lang="tr">Kaynak</span></th><th scope="col"><span data-lang="en">What it does</span><span data-lang="tr">Ne işe yarar</span></th><th scope="col"><span class="sr-only">Link</span></th></tr></thead><tbody><tr><td><code>qb-core</code></td><td><span data-lang="en">The server's core framework.</span><span data-lang="tr">Sunucunun ana framework'ü.</span></td><td><a class="link" href="https://github.com/qbcore-framework/qb-core" target="_blank" rel="noopener">GitHub<svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg></a></td></tr><tr><td><code>ox_lib</code></td><td><span data-lang="en">Shared UI and utility library.</span><span data-lang="tr">Ortak arayüz ve yardımcı kütüphane.</span></td><td><a class="link" href="https://github.com/overextended/ox_lib" target="_blank" rel="noopener">GitHub<svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg></a></td></tr><tr><td><code>ox_target</code></td><td><span data-lang="en">Interaction targeting.</span><span data-lang="tr">Etkileşim hedefleme.</span></td><td><a class="link" href="https://github.com/overextended/ox_target" target="_blank" rel="noopener">GitHub<svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg></a></td></tr><tr><td><code>ox_inventory</code></td><td><span data-lang="en">Inventory system.</span><span data-lang="tr">Envanter sistemi.</span></td><td><a class="link" href="https://github.com/overextended/ox_inventory" target="_blank" rel="noopener">GitHub<svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg></a></td></tr><tr><td><code>oxmysql</code></td><td><span data-lang="en">Database connection.</span><span data-lang="tr">Veritabanı bağlantısı.</span></td><td><a class="link" href="https://github.com/overextended/oxmysql" target="_blank" rel="noopener">GitHub<svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg></a></td></tr></tbody></table></div>
+        </section>
+        <section class="dsec" id="yardim"><h2 class="h3"><span data-lang="en">Getting help</span><span data-lang="tr">Yardım alma</span></h2>
+          <p class="text"><span data-lang="en">Ask on Discord. For a faster answer, include:</span><span data-lang="tr">Discord'dan sorabilirsin. Daha hızlı yanıt almak için şunları ekle:</span></p>
+          <ul class="checks">
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><span><span data-lang="en">Script name and version</span><span data-lang="tr">Script adı ve sürümü</span></span></li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><span><span data-lang="en">Your qb-core and ox_lib versions</span><span data-lang="tr">qb-core ve ox_lib sürümlerin</span></span></li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><span><span data-lang="en">The full error from the server console or F8</span><span data-lang="tr">Sunucu konsolundaki ya da F8'deki hatanın tamamı</span></span></li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><span><span data-lang="en">What you expected and what happened</span><span data-lang="tr">Ne olmasını beklediğin ve ne olduğu</span></span></li>
+          </ul>
+          <p class="text"><a class="btn btn--line btn--sm" data-discord href="#" target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chat"/></svg><span data-lang="en">Join the Discord</span><span data-lang="tr">Discord'a katıl</span></a></p>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<footer data-footer></footer>
+<script src="js/config.js"></script>
+<script src="js/scripts.js"></script>
+<script src="js/data.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/tebex.js"></script>
+<script src="js/docs.js"></script>
+</body>
+</html>

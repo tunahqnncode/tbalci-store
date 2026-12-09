@@ -1,0 +1,9 @@
+# Cloudflare Pages güvenlik başlıkları (store.tbalci.dev)
+# Sayfa sadece Tebex ile konuşabilir, fontları Google'dan alır. Başka bir siteye bağlanamaz, başka yerden script yükleyemez.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://js.tebex.io; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://headless.tebex.io; frame-src https://*.tebex.io; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=()
