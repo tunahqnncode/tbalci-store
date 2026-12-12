@@ -2,7 +2,7 @@
 (function () {
   var C = window.STORE, D = window.DATA, esc = window.esc;
   var view = document.getElementById("view");
-  var s = null, buy = { busy: false, error: "", done: false };
+  var s = null, buy = { busy: false, error: false, added: false, cancelled: false };
   var SECTIONS = [];
 
   function code(id, text) {
@@ -24,15 +24,21 @@
     var free = s.license === "free";
     var h = '<p class="buy__price' + (free ? " item__price--free" : "") + '">' + esc(s.price) + "</p>";
     if (s.sample && !free) h += '<p class="buy__note">' + t("samplePriceNote") + "</p>";
-    if (buy.done) h += '<div class="notice notice--ok" role="status">' + icon("check") + "<span>" + t(free ? "doneFree" : "donePaid") + t("doneTail") + "</span></div>";
-    var can = C.hasTebex() && !s.sample;
-    h += '<button type="button" class="btn btn--ink buy__btn" id="buy"' + (can && !buy.busy ? "" : " disabled") + ">" + icon(free ? "download" : "cart", "icon--sm") +
-      t(buy.busy ? "opening" : free ? "getFree" : "buy") + "</button>";
+    var can = C.hasTebex() && !s.sample, inCart = can && TEBEX.inCart(s.id);
+    if (buy.added) h += '<div class="notice notice--ok" role="status">' + icon("check") + "<span>" + t("addedToCart") + "</span></div>";
+    if (buy.cancelled) h += '<div class="notice" role="status">' + icon("info") + "<span>" + t("loginCancelled") + "</span></div>";
+    if (inCart) {
+      h += '<a class="btn btn--ink buy__btn" href="cart.html">' + icon("cart", "icon--sm") + t("goToCart") + "</a>";
+      h += '<p class="buy__note buy__note--ok">' + icon("check", "icon--sm") + t("inCart") + "</p>";
+    } else {
+      h += '<button type="button" class="btn btn--ink buy__btn" id="buy"' + (can && !buy.busy ? "" : " disabled") + ">" + icon("cart", "icon--sm") +
+        t(buy.busy ? "adding" : "addToCart") + "</button>";
+      if (can && !buy.busy && !TEBEX.ids().length) h += '<p class="buy__note">' + t("firstAddNote") + "</p>";
+    }
     if (!can) h += '<p class="buy__note">' + t(free ? "notReadyFree" : "notReadyPaid") + "</p>";
-    if (buy.error) h += '<div class="notice notice--error" role="alert">' + icon("alert") + "<span>" + t("buyError") + "</span></div>";
+    if (buy.error) h += '<div class="notice notice--error" role="alert">' + icon("alert") + "<span>" + t("cartError") + "</span></div>";
     if (s.github) h += '<a class="btn btn--line buy__btn" href="' + esc(s.github) + '" target="_blank" rel="noopener">' + icon("github", "icon--sm") + t("sourceGithub") + "</a>";
-    h += '<div class="buy__info">' + icon("lock", "icon--sm") + "<p>" + t(free ? "infoFree" : "infoPaid") +
-      t("infoTail", { km: '<a class="link" href="' + esc(C.keymaster) + '" target="_blank" rel="noopener">Keymaster</a>' }) + "</p></div>";
+    h += '<div class="buy__info">' + icon("lock", "icon--sm") + "<p>" + t("infoCart", { km: '<a class="link" href="' + esc(C.keymaster) + '" target="_blank" rel="noopener">Keymaster</a>' }) + "</p></div>";
     var meta = [];
     if (s.version) meta.push([t("metaVersion"), "<code>" + esc(s.version) + "</code>"]);
     if (s.updated) meta.push([t("metaUpdated"), esc(D.date(s.updated))]);
@@ -95,8 +101,11 @@
   function bind() {
     var b = document.getElementById("buy");
     if (b) b.addEventListener("click", function () {
-      buy = { busy: true, error: "", done: false }; renderActions();
-      TEBEX.buy(s.id).catch(function (e) { buy = { busy: false, error: e.message || "x", done: false }; renderActions(); });
+      buy = { busy: true, error: false, added: false, cancelled: false }; renderActions();
+      TEBEX.add(s.id).then(function (r) {
+        if (r === "redirect") return;                       // off to the Cfx.re sign-in
+        buy = { busy: false, error: false, added: true, cancelled: false }; renderActions();
+      }).catch(function () { buy = { busy: false, error: true, added: false, cancelled: false }; renderActions(); });
     });
   }
 
@@ -127,7 +136,13 @@
   D.get(q.get("s") || q.get("slug") || "").then(function (found) {
     s = found;
     render();
-    if (s && C.hasTebex()) TEBEX.resume().then(function (state) { if (state === "complete") { buy.done = true; renderActions(); } }).catch(function () { buy.error = "x"; renderActions(); });
+    if (!s || !C.hasTebex() || s.sample) return;
+    // Back from the Cfx.re sign-in? Finish adding. Otherwise refresh the "In cart" state.
+    TEBEX.resume().then(function (r) {
+      if (r && r.added) buy.added = true;
+      if (r && r.cancelled) buy.cancelled = true;
+      if (!r) return TEBEX.basket();
+    }).then(function () { renderActions(); }, function () { buy.error = true; renderActions(); });
   }).catch(function () {
     view.innerHTML = '<div class="empty"><h1 class="h2">' + t("loadFailTitle") + '</h1><p class="text">' + t("loadFailText") + "</p></div>";
   });

@@ -1,8 +1,0 @@
-# Bu dosyalar siteye yüklenmez
-wrangler.jsonc
-README.md
-.git
-.gitignore
-.assetsignore
-.wrangler
-node_modules

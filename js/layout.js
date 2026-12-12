@@ -6,6 +6,18 @@
     { id: "catalog", label: t("navScripts"), href: "index.html" },
     { id: "docs", label: t("navDocs"), href: "docs.html" }
   ];
+  // Cart button with the number of scripts in the Tebex basket
+  function cartCount() { try { return (JSON.parse(localStorage.getItem("tb-cart-ids")) || []).length; } catch (e) { return 0; } }
+  function cartLink() {
+    var n = cartCount();
+    return '<a class="cart-link" href="cart.html" aria-label="' + t("navCart") + (n ? " (" + n + ")" : "") + '"' + (page === "cart" ? ' aria-current="page"' : "") + ">" +
+      icon("cart") + '<span class="cart-link__n" data-cart-n' + (n ? "" : " hidden") + ">" + n + "</span></a>";
+  }
+  document.addEventListener("tb-cart", function (e) {
+    var n = (e.detail || []).length;
+    document.querySelectorAll("[data-cart-n]").forEach(function (el) { el.textContent = n; el.hidden = !n; });
+    document.querySelectorAll(".cart-link").forEach(function (a) { a.setAttribute("aria-label", t("navCart") + (n ? " (" + n + ")" : "")); });
+  });
   function langSwitch(extra) {
     return '<div class="lang' + (extra || "") + '" role="group" aria-label="' + t("langLabel") + '">' +
       [["en", "EN", "English"], ["tr", "TR", "Türkçe"]].map(function (l) {
@@ -30,7 +42,7 @@
         '<nav class="nav" aria-label="Store">' +
           NAV.map(function (n) { return '<a class="nav__link" href="' + n.href + '"' + (n.id === current ? ' aria-current="page"' : "") + ">" + n.label + "</a>"; }).join("") +
           '<a class="nav__link" href="' + esc(C.mainSite) + '">tbalci.dev' + icon("external", "icon--sm") + "</a>" +
-        "</nav>" + langSwitch() +
+        "</nav>" + cartLink() + langSwitch() +
         '<button type="button" class="menu-btn" aria-expanded="false" aria-controls="sheet" aria-label="' + t("menuOpen") + '">' + icon("menu") + "</button>" +
       "</div>" +
       '<div class="sheet" id="sheet" hidden><nav class="sheet__links" aria-label="Store">' +

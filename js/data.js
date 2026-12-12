@@ -299,7 +299,7 @@
   var listPromise = null;
 
   window.DATA = {
-    LICENSES: LICENSES, COMPAT: COMPAT,
+    LICENSES: LICENSES, COMPAT: COMPAT, money: money,
     isSample: function () { return !C.hasTebex(); },
 
     list: function () {
