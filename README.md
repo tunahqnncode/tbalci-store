@@ -41,6 +41,13 @@ Site varsayılan İngilizce açılır, sağ üstteki **EN / TR** ile Türkçeye 
 - **Tebex'teki paket açıklamalarını ve kategori adlarını İngilizce yaz** (örn. Jobs, Interfaces).
 - Türkçeleri `js/scripts.js` içinde: kategori adları `SCRIPT_CATEGORIES`, açıklama `overview: { tr: "..." }`, diğer metinler `{ en: "...", tr: "..." }` şeklinde. Örnekler dosyanın içinde.
 
+## Sepet ve ödeme
+
+- Script sayfasında **Sepete ekle** butonu var, ücretli ve ücretsiz scriptlerde aynı. İlk eklemede bir kere Cfx.re ile giriş istenir, sonraki eklemeler anında olur.
+- Sağ üstteki sepet ikonu `cart.html` sayfasını açar: ürünler, toplam, çıkar butonu ve giriş yapılan Cfx.re hesabı.
+- **Ödemeye geç**, Tebex'in kendi ödeme sayfasını açar (ücretsizde "Ücretsiz siparişi tamamla"). Bitince Tebex scriptleri Keymaster'a tanımlar, mail atar ve alıcıyı `cart.html?tebex=complete` sayfasına döndürür.
+- Ödemeden sonra mail ya da Keymaster'da script yoksa: Tebex'te pakete gir, teslimat (Deliverables) kısmında **Cfx.re asset** seçili mi bak. Tebex → Payments listesinde siparişin görünmesi lazım.
+
 ## Tebex açıklamasını yazma
 
 Site açıklamayı okurken şunları anlar:

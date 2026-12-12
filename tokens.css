@@ -1,0 +1,51 @@
+/* tbalci.dev — design tokens
+   Idea: a terminal prompt. The logo's night background, light grey type and the blue
+   cursor bar. Blue marks what is active or interactive; it is never a big colour field. */
+:root {
+  /* Colour (taken from the logo: night background, light grey, electric blue) */
+  --paper: #0A0B0D;        /* page background */
+  --paper-2: #111317;      /* soft sections, cards */
+  --paper-3: #171A1F;      /* raised surfaces, inputs */
+  --ink: #EDEEF0;          /* main text */
+  --ink-2: #C9CCD2;
+  --muted: #A2A7AF;
+  --subtle: #858B94;
+  --line: #22252B;
+  --line-strong: #343841;
+  --signal: #2F7BFF;       /* electric blue */
+  --signal-soft: rgba(47, 123, 255, .14);
+  --signal-text: #6FA3FF;  /* blue for text on dark */
+  --ok: #3FBF7F;
+  --error: #FF6B5E;
+
+  /* Type */
+  --font: "Schibsted Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-display: clamp(42px, 6vw, 84px);
+  --fs-h1: clamp(40px, 5.6vw, 76px);
+  --fs-h2: clamp(30px, 3.8vw, 48px);
+  --fs-h3: 21px;
+  --fs-lead: clamp(18px, 1.5vw, 21px);
+  --fs-body: 17px;
+  --fs-small: 15px;
+  --fs-caption: 13px;
+
+  /* Space (4px scale) */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px;
+  --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
+
+  /* Layout */
+  --max: 1200px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --header-h: 68px;
+  --section: var(--s10);
+
+  /* Shape */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+
+  --t: 140ms cubic-bezier(.2, 0, 0, 1);
+}
+
+@media (max-width: 1024px) { :root { --section: var(--s9); } }
+@media (max-width: 640px)  { :root { --section: var(--s8); --fs-body: 16px; } }
